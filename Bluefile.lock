@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "bluefile_b3": "b3:319b308efc4cf2425662f6cfca935b587943eb296a6594a72d2d0d12711a0667",
+  "manifest": {
+    "schema": 1,
+    "name": "bidama-tsuuchi",
+    "version": "0.1.0",
+    "needs": {},
+    "when": "anytime",
+    "sources": {
+      "bidama-tsukiawase": {
+        "url": "github:pleme-io/bidama-tsukiawase",
+        "dir": "bidamas"
+      }
+    },
+    "packages": [
+      "bidamas",
+      "spec"
+    ],
+    "runs": {},
+    "tools": [
+      "curl"
+    ],
+    "checks": {
+      "heni-mutations": {
+        "file": "gen/heni-gate.b",
+        "inputs": [
+          "bidamas",
+          "heni"
+        ],
+        "stage": "ci"
+      },
+      "spec": {
+        "file": "spec/check.b",
+        "inputs": [
+          "bidamas",
+          "spec"
+        ],
+        "stage": "push"
+      }
+    },
+    "apps": {
+      "posuto": {
+        "file": "apps/posuto.b"
+      },
+      "tsuuchi-deliver": {
+        "file": "apps/tsuuchi-deliver.b"
+      }
+    },
+    "catalog": "bidamas/CATALOG.md",
+    "coverage": "gen/test-beside.b"
+  },
+  "sources": {
+    "bidama-tsukiawase": {
+      "url": "github:pleme-io/bidama-tsukiawase",
+      "rev": "8ff05c7821240c7ac017f98e571e1f308f392c9f",
+      "narHash": "sha256-MpZW1p2+KL+qqMLn2zEpO9t/BCpeRy6mhVmi1fvKNz4=",
+      "storePath": "/nix/store/0w0acf4lnjswky96380rpa0y27mfaayq-source"
+    }
+  }
+}

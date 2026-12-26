@@ -1,0 +1,8 @@
+[
+{"name":"a subject may hold a second line","file":"tsuuchi.b","find":"if not one_line?(subject) or subject == \"\"","replace":"if subject == \"\""},
+{"name":"an address may start with a dash","file":"tsuuchi.b","find":"starts_with?(address, \"-\") or","replace":"false or"},
+{"name":"mail in the clear may leave the machine","file":"tsuuchi.b","find":"raise(:bad_settings, \"mail in the clear stays on this machine\")","replace":"nil"},
+{"name":"the line need not be private","file":"tsuuchi.b","find":"    [\"ssl-reqd\"]","replace":"    []"},
+{"name":"a letter that failed is dropped","file":"tsuuchi.b","find":"if why.nil?","replace":"if true"},
+{"name":"a letter is tried again at once","file":"tsuuchi.b","find":"if held[\"next\"] > now","replace":"if false"}
+]
