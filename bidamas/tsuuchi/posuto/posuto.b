@@ -7,6 +7,7 @@ delivers nothing to anyone.
     said_back("NOOP") #=> "250 ok"
 """
 
+use("kyohi", [:raised])
 use("moji", [:lower])
 use("retsu", %i[first is_empty size])
 
@@ -169,7 +170,7 @@ test "a postbox nobody writes to says so", {
   kind: :integration,
   allow: [:network]
 }
-  assert (taken(opened, 10) rescue :timeout) == :timeout
+  assert raised(() -> taken(opened, 10)) == :timeout
 end
 
 test "a sender who leaves in the middle is told apart from one who is slow", {
@@ -178,5 +179,6 @@ test "a sender who leaves in the middle is told apart from one who is slow", {
 }
   box = opened
   tcp_close(dialled(box[:port], ["EHLO me"]))
-  assert (taken(box, 1000) rescue :closed) == :closed
+  conn = waited(box[:listener], 1000)
+  assert raised(() -> heard_until(conn, [], "QUIT", 1000)) == :closed
 end
