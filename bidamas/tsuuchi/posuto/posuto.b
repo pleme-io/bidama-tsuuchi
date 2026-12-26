@@ -171,3 +171,12 @@ test "a postbox nobody writes to says so", {
 }
   assert (taken(opened, 10) rescue :timeout) == :timeout
 end
+
+test "a sender who leaves in the middle is told apart from one who is slow", {
+  kind: :integration,
+  allow: [:network]
+}
+  box = opened
+  tcp_close(dialled(box[:port], ["EHLO me"]))
+  assert (taken(box, 1000) rescue :closed) == :closed
+end

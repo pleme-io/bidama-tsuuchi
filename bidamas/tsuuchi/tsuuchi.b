@@ -239,6 +239,12 @@ def told_files(ch, m)
   {dir:, told:}
 end
 
+def why_not(got)
+  if got.status != 0
+    "curl #{got.status}: #{trim(got.stderr)}"
+  end
+end
+
 @doc """
 send_mail: one message through a channel, now: nil when the server took it, and what went wrong when it did not. It holds the whole program while it waits, so it belongs in a program of its own, never in one that answers requests.
 """
@@ -246,9 +252,7 @@ def send_mail(ch, m)
   files = told_files(ch, m)
   got = exec_within(40000, "curl", "--config", files[:told])
   rm_rf(files[:dir])
-  if got.status != 0
-    "curl #{got.status}: #{trim(got.stderr)}"
-  end
+  why_not(got)
 rescue e
   e.message
 end
@@ -357,6 +361,16 @@ test "a message reads back as it was written, whatever is in it"
   assert parse(mail_text(assoc(a_message, :text, "")))[:text] == ""
 end
 
+test "a message somebody else wrote is read too, and one with no end is refused"
+  plain = parse(
+    unlines(["Subject: hello", "To: b@h.example", "", "one", "two"])
+  )
+  assert plain[:subject] == "hello"
+  assert take(2, lines(plain[:text])) == %w[one two]
+  assert parse(unlines(["To: b@h.example", "", "x"]))[:subject] == ""
+  assert raised(() -> parse("Subject: hello")) == :refused
+end
+
 test "no part of a message can add a header or a second reader"
   cr = bytes_text([13, 10])
   given = (more) -> merge(a_message, merge({id: "1"}, more))
@@ -390,6 +404,8 @@ test "a password is told to curl in a file and never without a private line", {
   start = curl_words(assoc(ch, :kept, "starttls"), a_message, "/m")
   assert contains?(start, "smtp://mail.example")
   assert contains?(start, "ssl-reqd")
+  odd = {host: "mail.example", port: 465, kept: "maybe"}
+  assert raised(() -> channel(odd)) == :bad_settings
 end
 
 test "what was not sent is tried again, less and less often, and never lost", {
@@ -436,4 +452,20 @@ test "a server that is away is a reason, not a crash", {
 }
   ch = channel({host: "127.0.0.1", port: 1, kept: "none"})
   assert contains?(send_mail(ch, a_message), "curl 7")
+  assert why_not(exec_within(1000, "true")).nil?
+end
+
+test "a password file that is gone is a reason too", {
+  kind: :integration,
+  allow: %i[entropy filesystem process]
+}
+  ch = channel(
+    {
+      host: "mail.example",
+      port: 465,
+      user: "door",
+      password_file: "/no/such/file"
+    }
+  )
+  assert contains?(send_mail(ch, a_message), "/no/such/file")
 end
