@@ -53,9 +53,9 @@
   "sources": {
     "bidama-tsukiawase": {
       "url": "github:pleme-io/bidama-tsukiawase",
-      "rev": "8ff05c7821240c7ac017f98e571e1f308f392c9f",
-      "narHash": "sha256-MpZW1p2+KL+qqMLn2zEpO9t/BCpeRy6mhVmi1fvKNz4=",
-      "storePath": "/nix/store/0w0acf4lnjswky96380rpa0y27mfaayq-source"
+      "rev": "d86777cf97c16f980d0e4a3dd64041f4dc12a436",
+      "narHash": "sha256-UUzfPPH27L4y1v+hGdbotxtfyKj2zze3VZ6C+gDwZvE=",
+      "storePath": "/nix/store/ngkriwaji4v6hs7b5pk2fxqbw78qfbap-source"
     }
   }
 }
