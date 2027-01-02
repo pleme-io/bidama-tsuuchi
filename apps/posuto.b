@@ -5,11 +5,17 @@ posuto: a mail server for a test, on this machine alone. It keeps each message i
 use("tsuuchi", [:parse])
 use("tsuuchi/posuto", %i[opened_at taken])
 
+@doc """
+main: Takes letters in on a port, for tests.
+"""
 def main()
   box = opened_at(to_int(argv[0] or "2525"))
   again(box)
 end
 
+@doc """
+again: Prints every letter that arrives, without end.
+"""
 def again(box)
   map(
     fn(text)

@@ -27,6 +27,9 @@ def settings()
   }
 end
 
+@doc """
+pass: Sends what waits in the outbox once, and prints what came of it.
+"""
 def pass(set, ch)
   out = deliver(
     set[:outbox][:dir],
@@ -39,12 +42,18 @@ def pass(set, ch)
   end
 end
 
+@doc """
+again: Sends what waits in the outbox again and again.
+"""
 def again(set, ch)
   pass(set, ch)
   sleep_for(set[:outbox][:every_ms])
   again(set, ch)
 end
 
+@doc """
+main: Delivers the outbox, once or without end.
+"""
 def main()
   set = settei::read("tsuuchi", settings)
   if set[:outbox][:dir] == ""
